@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyCast — Previsão do Tempo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="container">
+
+    <header>
+      <div class="header-top">
+        <h1 class="logo">Sky<span>Cast</span></h1>
+        <!-- NOVO: Botão modo claro/escuro -->
+        <button id="themeBtn" class="theme-btn" title="Alternar tema">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+      <p class="tagline">O clima na palma da sua mão</p>
+    </header>
+
+    <div class="search-wrapper">
+      <input
+        type="text"
+        id="cityInput"
+        placeholder="Digite o nome da cidade..."
+        autocomplete="off"
+      />
+      <button id="searchBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- NOVO: Botão de geolocalização -->
+    <button id="geoBtn" class="geo-btn">
+      📍 Usar minha localização atual
+    </button>
+
+    <div id="errorMsg" class="error-msg hidden">
+      ⚠️ Cidade não encontrada. Verifique o nome e tente novamente.
+    </div>
+
+    <div id="geoError" class="error-msg hidden">
+      ⚠️ Não foi possível acessar sua localização. Permita o acesso nas configurações do navegador.
+    </div>
+
+    <div id="weatherCard" class="weather-card hidden">
+      <div class="card-top">
+        <div class="city-info">
+          <h2 id="cityName">—</h2>
+          <p id="countryName">—</p>
+        </div>
+        <div class="weather-icon-wrap">
+          <img id="weatherIcon" src="" alt="ícone do clima" />
+        </div>
+      </div>
+
+      <div class="temp-block">
+        <span id="tempValue">—</span>
+        <span class="temp-unit">°C</span>
+      </div>
+
+      <p id="weatherDesc" class="weather-desc">—</p>
+
+      <div class="divider"></div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Sensação</span>
+          <span class="detail-value" id="feelsLike">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Humidade</span>
+          <span class="detail-value" id="humidity">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Vento</span>
+          <span class="detail-value" id="wind">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Visibilidade</span>
+          <span class="detail-value" id="visibility">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOVO: Previsão para os próximos 5 dias -->
+    <div id="forecastCard" class="forecast-card hidden">
+      <h3 class="forecast-title">Próximos 5 dias</h3>
+      <div id="forecastGrid" class="forecast-grid"></div>
+    </div>
+
+    <div id="loadingState" class="loading-state hidden">
+      <div class="spinner"></div>
+      <p>Buscando clima...</p>
+    </div>
+
+    <footer>
+      <p>Dados fornecidos por <a href="https://openweathermap.org" target="_blank">OpenWeatherMap</a></p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
