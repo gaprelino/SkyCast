@@ -21,7 +21,7 @@ Aplicação web de previsão do tempo em tempo real, com foco em experiência do
 - JavaScript  
 - API OpenWeather  
 - Manipulação de DOM  
-- LocalStora
+- Armazenamento com LocalStorage
 
 
 
